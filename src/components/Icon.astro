@@ -1,0 +1,24 @@
+---
+const { name = "spark", class: className = "h-5 w-5" } = Astro.props;
+
+const icons = {
+  spark: `<path d="M12 2l1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5L12 2z" />`,
+  shield: `<path d="M12 2l8 4v6c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V6l8-4z" />`,
+  blocks: `<path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z" />`,
+  arrow: `<path d="M5 12h12M13 6l6 6-6 6" />`,
+  mail: `<path d="M4 6h16v12H4V6zm0 0l8 7 8-7" />`,
+};
+
+const d = icons[name] ?? icons.spark;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={d}
+/>
